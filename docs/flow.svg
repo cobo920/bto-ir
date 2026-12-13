@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 194" width="620" height="194" role="img" aria-labelledby="title description" font-family="system-ui, sans-serif" text-anchor="middle">
+  <title id="title">ボタン操作の記録と再生</title>
+  <desc id="description">記録するときはリモコンから受信してファイルに保存し、再生するときは保存したファイルから家電へ送ります。</desc>
+  <g transform="translate(0 0)" color="#006660">
+    <rect width="620" height="94" rx="13" fill="#ebf8f4"/>
+    <rect x="13" y="27" width="67" height="40" rx="9" fill="#006660"/>
+    <text x="46.5" y="54" font-size="20" font-weight="700" fill="white">記録</text>
+    <g stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <g transform="translate(151 34)"><g transform="rotate(-24)"><rect x="-12" y="-20" width="22" height="39" rx="5" fill="white"/><path d="M-6 -5H4M-6 2h2m6 0h2M-6 9h2m6 0h2"/><circle cx="-4" cy="-12" r="2.2" fill="currentColor"/></g><path d="M7 -10q6 0 7 6M9 -17q11 1 13 11"/></g>
+      <g transform="translate(333 34)"><rect x="-27" y="-17" width="43" height="29" rx="4" fill="white"/><path d="M-31 13h51l-4 5h-43z" fill="white"/><path d="M-20 0h5l3-7 5 13 4-9 2 3H5"/><rect x="12" y="-1" width="13" height="9" rx="2" fill="white"/><path d="M25 2h5v3h-5M24 -9q4 1 5 5M25 -15q8 1 11 10"/></g>
+      <g transform="translate(533 34)"><path fill="white" d="M-15 -20H5l10 10v30h-30z"/><path d="M5 -20v10h10M-4 -5q-3 0-3 4v2q0 3-3 3 3 0 3 3v2q0 4 3 4M4 -5q3 0 3 4v2q0 3 3 3-3 0-3 3v2q0 4-3 4"/></g>
+      <path d="M216 37h48m-10-9 10 9-10 9"/>
+      <path d="M407 37h48m-10-9 10 9-10 9"/>
+    </g>
+    <g fill="#162c42" font-size="19" font-weight="600">
+      <text x="151" y="79">リモコン</text>
+      <text x="333" y="79">bto-ir + ADIR01P</text>
+      <text x="533" y="79">ファイルに保存</text>
+    </g>
+  </g>
+  <g transform="translate(0 100)" color="#284b96">
+    <rect width="620" height="94" rx="13" fill="#eff4ff"/>
+    <rect x="13" y="27" width="67" height="40" rx="9" fill="#284b96"/>
+    <text x="46.5" y="54" font-size="20" font-weight="700" fill="white">再生</text>
+    <g stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <g transform="translate(151 34)"><path fill="white" d="M-15 -20H5l10 10v30h-30z"/><path d="M5 -20v10h10M-4 -5q-3 0-3 4v2q0 3-3 3 3 0 3 3v2q0 4 3 4M4 -5q3 0 3 4v2q0 3 3 3-3 0-3 3v2q0 4-3 4"/></g>
+      <g transform="translate(333 34)"><rect x="-27" y="-17" width="43" height="29" rx="4" fill="white"/><path d="M-31 13h51l-4 5h-43z" fill="white"/><path d="M-20 0h5l3-7 5 13 4-9 2 3H5"/><rect x="12" y="-1" width="13" height="9" rx="2" fill="white"/><path d="M25 2h5v3h-5M24 -9q4 1 5 5M25 -15q8 1 11 10"/></g>
+      <g transform="translate(533 34)"><rect x="-25" y="-17" width="50" height="27" rx="5" fill="white"/><path d="M-23 1h46M-18 6h36M13 -9h5M-11 14l-4 6m15-6v6m11-6 4 6"/></g>
+      <path d="M216 37h48m-10-9 10 9-10 9"/>
+      <path d="M407 37h48m-10-9 10 9-10 9"/>
+    </g>
+    <g fill="#162c42" font-size="19" font-weight="600">
+      <text x="151" y="79">保存データ</text>
+      <text x="333" y="79">bto-ir + ADIR01P</text>
+      <text x="533" y="79">家電</text>
+    </g>
+  </g>
+</svg>

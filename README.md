@@ -72,7 +72,9 @@ bto-ir send raw --dry-run <<'JSON'
 JSON
 ```
 
-`send raw` と `send timings` は標準入力のほか、直接の引数や `--file` も受け付けます。周波数は `--frequency`、JSONの `frequency_hz`、既定の38,000 Hzの順に優先します。指定範囲は25,000〜50,000 Hzです。どちらも最大2,400組を扱えます。
+`send raw` と `send timings` は標準入力のほか、直接の引数や `--file` も受け付けます。周波数は `--frequency`、JSONの `frequency_hz`、既定の38,000 Hzの順に優先します。どちらも最大2,400組を扱えます。
+
+25,000〜50,000 Hz は CLI が入力として受け付ける範囲です。[メーカーの製品仕様](https://bit-trade-one.co.jp/product/module/adir01p/) に記載の対応赤外線周波数は 38 kHz です。`--dry-run` では入力値と変換結果を確認でき、実機の出力周波数や他の設定での動作は確認できません。
 
 ## 実機で学習して再生する
 
@@ -131,4 +133,4 @@ cargo test --locked
 
 ## ライセンスと来歴
 
-本プロジェクトには[Assembly Desk License](LICENSE-ADL)を適用しています。旧C版のUSB処理に関する[MIT License](LICENSE-MIT)の表示も収録しています。各実装の関係と著作権表示は[NOTICE.md](NOTICE.md)にまとめました。
+本プロジェクトの Rust 実装と自作の文書には[Assembly Desk License](LICENSE-ADL)を適用しています。旧C版のUSB処理に関する[MIT License](LICENSE-MIT)の表示も収録しています。各実装の関係と著作権表示は[NOTICE.md](NOTICE.md)にまとめました。

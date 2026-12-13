@@ -1,0 +1,8 @@
+/target/
+
+# Local captures and configuration
+/captures/
+/ir-codes/
+*.ir
+.env
+.env.*

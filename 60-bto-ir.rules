@@ -1,0 +1,2 @@
+# Bit Trade One USB IR Remote Controller Advance (22ea:003a), IR interface only
+SUBSYSTEM=="hidraw", KERNEL=="hidraw*", IMPORT{builtin}="usb_id", ENV{ID_VENDOR_ID}=="22ea", ENV{ID_MODEL_ID}=="003a", ENV{ID_USB_INTERFACE_NUM}=="03", TAG+="uaccess"

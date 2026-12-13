@@ -1,5 +1,12 @@
 # bto-ir の来歴と著作権表示
 
+## ライセンスの適用範囲
+
+cobo920 が著作権を持つコード・文書・図は [MIT License](LICENSE) で配布します。第三者の著作物には、それぞれの許諾条件が適用されます。
+
+- Linux 用 C 版に付属する [Assembly Desk License](LICENSE-ADL) の「当サイト」は、株式会社ビット・トレード・ワンの [Assembly Desk](https://bit-trade-one.co.jp/adl/) を指します。
+- [LICENSE-MIT](LICENSE-MIT) は、旧 C 版の USB 処理に関する Kazunori Kojima 氏の許諾文です。
+
 ## USBプロトコルと赤外線のタイミング
 
 `bto-ir` の USB コマンドと赤外線のタイミングを Rust で実装する際に直接参考にしたのは、Linux で使える C 版の `bto_advanced_USBIR_cmd` です。

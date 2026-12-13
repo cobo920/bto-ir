@@ -30,4 +30,4 @@ cargo run --locked -- send code --dry-run --format nec A1B2C3D4
 
 ## ライセンスと来歴
 
-Rust 実装と自作の文書には [Assembly Desk License](LICENSE-ADL) を適用しています。Linux 用 C 版を参考にした範囲、旧 USB 処理の [MIT License](LICENSE-MIT) と著作権表示は [NOTICE.md](NOTICE.md) にまとめています。
+自作のコード・文書・図は [MIT License](LICENSE) で配布します。参考にした Linux 用 C 版の [Assembly Desk License](LICENSE-ADL) と旧 USB 処理の [MIT License](LICENSE-MIT) も同梱しています。各部分の来歴と著作権表示は [NOTICE.md](NOTICE.md) をご覧ください。

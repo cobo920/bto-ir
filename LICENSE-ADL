@@ -1,3 +1,10 @@
+【bto-ir からの補足】
+以下は、株式会社ビット・トレード・ワンが配布する Linux 用 C 版に
+同梱された許諾文です。文中の「当サイト」は同社の Assembly Desk を指します。
+出典 https://bit-trade-one.co.jp/adl/
+
+──────── ここから配布元の原文 ────────
+
 Assembly Desk License
 
 はじめに
@@ -5,7 +12,6 @@ Assembly Desk License
 本ライセンスをAssembly Desk Licenseと呼称します（以下、ADL）。ADLはMIT Licenseを元に、Assembly Desk（当サイト）の実情と理念に合うように、株式会社ビット・トレード・ワンが制定したものです。
 
 ADLはAssembly Deskのサイト（以下、当サイト）で公開されているソースコード、回路図、アートワーク、図面等あらゆる設計資料に適用されます。
-
 本文
 
 Assembly Desk License

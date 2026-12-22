@@ -12,6 +12,9 @@ use crate::protocol::{Controller, DEFAULT_FREQUENCY, IrFormat, RawSignal, Timing
 /// keeps the Linux device transport private and accepts device-independent
 /// [`TimingSignal`] values. Use [`Controller`] directly when supplying a
 /// custom transport, for example in a hardware-independent test.
+///
+/// Opening fails immediately if another cooperating process holds the
+/// device lock. Drop the device when finished to let other users open it.
 pub struct Device {
     controller: Controller<HidrawTransport>,
     info: DeviceInfo,

@@ -31,6 +31,71 @@ fn relative_hidraw_path_is_rejected_before_open() {
 }
 
 #[test]
+fn busy_device_fails_before_hid_io_even_through_an_alias() {
+    use std::fs::{self, File};
+    use std::os::fd::AsRawFd;
+    use std::os::unix::fs::{DirBuilderExt, symlink};
+    use std::sync::mpsc;
+    use std::time::Duration;
+
+    // An ordinary file cannot pass HID validation, even if locking regresses.
+    let root = std::env::temp_dir().join(format!("bto-ir-lock-{}", std::process::id()));
+    fs::DirBuilder::new().mode(0o700).create(&root).unwrap();
+    let node = root.join("fixture");
+    let alias = root.join("alias");
+    let holder = File::create_new(&node).unwrap();
+    symlink(&node, &alias).unwrap();
+    // SAFETY: holder owns the fd. A shared lock also catches accidental
+    // use of LOCK_SH instead of LOCK_EX in the transport.
+    let rc = unsafe { libc::flock(holder.as_raw_fd(), libc::LOCK_SH | libc::LOCK_NB) };
+    assert_eq!(rc, 0);
+    let (release, wait) = mpsc::channel();
+    let watchdog = std::thread::spawn(move || {
+        // Bound the test even if the transport regresses to blocking mode.
+        let _ = wait.recv_timeout(Duration::from_secs(5));
+        drop(holder);
+    });
+
+    let run = |args: &[&str]| {
+        bto_ir()
+            .arg("--device")
+            .arg(&alias)
+            .args(args)
+            .output()
+            .unwrap()
+    };
+    for args in [
+        &["device", "check"][..],
+        &["device", "info"],
+        &["capture", "record"],
+        &["send", "code", "A1B2C3D4", "--format", "nec"],
+    ] {
+        let output = run(args);
+        assert!(!output.status.success());
+        assert!(String::from_utf8_lossy(&output.stderr).contains("使用中"));
+    }
+    assert!(matches!(
+        bto_ir::Device::open_path(&node),
+        Err(bto_ir::Error::Device(message)) if message.contains("使用中")
+    ));
+    let preview = run(&["send", "code", "A1B2C3D4", "--format", "nec", "--dry-run"]);
+    assert!(preview.status.success());
+    release.send(()).unwrap();
+    watchdog.join().unwrap();
+
+    // Two independent opens reach identification: failed validation must
+    // release the lock too.
+    for _ in 0..2 {
+        let output = run(&["device", "check"]);
+        assert!(!output.status.success());
+        assert!(String::from_utf8_lossy(&output.stderr).contains("HID identity"));
+    }
+    fs::remove_file(alias).unwrap();
+    fs::remove_file(node).unwrap();
+    fs::remove_dir(root).unwrap();
+}
+
+#[test]
 fn code_dry_run_does_not_need_hardware() {
     let output = bto_ir()
         .args(["send", "code", "A1B2C3D4", "--format", "nec", "--dry-run"])

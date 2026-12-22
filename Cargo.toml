@@ -1,6 +1,6 @@
 [package]
 name = "bto-ir"
-version = "0.2.0"
+version = "0.2.1"
 edition = "2024"
 rust-version = "1.85"
 description = "Rust library and CLI for the Bit Trade One USB IR Remote Controller Advance"

@@ -103,6 +103,8 @@ fn find_hex_attribute(start: &Path, attribute: &str) -> Option<u16> {
     })
 }
 
+/// Holds an advisory, exclusive lock on the opened device until drop.
+/// Other cooperating openers fail immediately, including through symlinks.
 pub struct HidrawTransport {
     io: HidrawIo,
     info: DeviceInfo,
@@ -150,6 +152,7 @@ impl HidrawTransport {
                     path.display()
                 ))
             })?;
+        lock_device(&file, path)?;
         validate_open_device(&file, path)?;
 
         Ok(Self {
@@ -165,6 +168,24 @@ impl HidrawTransport {
 
     pub fn info(&self) -> &DeviceInfo {
         &self.info
+    }
+}
+
+// Lock the descriptor used for I/O, not the user-supplied pathname. The
+// kernel releases the lock on last close, including on validation failure.
+fn lock_device(file: &File, path: &Path) -> Result<()> {
+    // SAFETY: file owns a live fd and both flags are valid for flock(2).
+    if unsafe { libc::flock(file.as_raw_fd(), libc::LOCK_EX | libc::LOCK_NB) } == 0 {
+        return Ok(());
+    }
+    let error = io::Error::last_os_error();
+    if error.kind() == io::ErrorKind::WouldBlock {
+        Err(Error::Device(format!("{}は使用中です", path.display())))
+    } else {
+        Err(Error::Device(format!(
+            "{}の排他ロックを取得できません: {error}",
+            path.display()
+        )))
     }
 }
 
